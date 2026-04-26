@@ -33,6 +33,13 @@ def create_csv(file_name):
     new_tdl = ToDoList(file_name)
     new_tdl.pd.load_csv()
 
+def make_a_task():
+    print("برای ایجاد کار جدید اطلاعات مورد نیاز را وارد کنید:")
+    job = input("عنوان کار را وارد کنید(مثلا خرید از فروشگاه):")
+    detail = input("توضیحات خود را برای کار وارد کنید")
+    priority = input("اولویت کار را وارد کنید(بالا)(H)، متوسط(M)، یا پایین(L):")
+    new_job = ToDoList.add_task(job, detail, priority)
+    print(f"کار{job}، با جزئیات{detail}، و با اولویت {priority} به لیست کار شما اضافه شد")
 
 if __name__ == '__main__' :
      start = True
@@ -61,8 +68,18 @@ while start:
                 state = 3
         
         else:
-             print("دریافت نشد، مجدد امتحان کنید")
-             state_2_input = input(int())
+            print("دریافت نشد، مجدد امتحان کنید")
+            file_name = input("نام فایل را وارد کنید(مثلا my_todolist):")
+
+    if state == 3:
+        print(menu_2)
+        state_3_input = input(int())
+
+        if state_3_input == 1:
+            make_a_task()
+            state = 3
+        
+       # elif state_3_input == 2:
 
 
      
