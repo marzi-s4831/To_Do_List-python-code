@@ -6,7 +6,7 @@ import pandas as pd
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 menu_1 = f"""**********
-به برنامه مدریت لیست کارها خوش آمدبد؛لطفا عملیات مورد نظر خود را انتخاب کنید:
+به برنامه مدریت لیست کارها خوش آمدید؛لطفا عملیات مورد نظر خود را انتخاب کنید:
     
     (با فشردن شماره مربوط به هر گزینه میتوانید آن گزینه را انتخاب کنید)
    
@@ -40,6 +40,15 @@ def make_a_task():
     priority = input("اولویت کار را وارد کنید(بالا)(H)، متوسط(M)، یا پایین(L):")
     new_job = ToDoList.add_task(job, detail, priority)
     print(f"کار{job}، با جزئیات{detail}، و با اولویت {priority} به لیست کار شما اضافه شد")
+
+def show_list():
+    return ToDoList.show_task()
+
+def remove_task():
+    ToDoList.show_task()
+    index = input("عدد مورد نظر با کار را وارد کنید:")
+    ToDoList.remove_task(index)
+    print("کاراز لیست حذف شد.")
 
 if __name__ == '__main__' :
      start = True
@@ -79,7 +88,21 @@ while start:
             make_a_task()
             state = 3
         
-       # elif state_3_input == 2:
+        elif state_3_input == 2:
+            show_list()
+            if_return = input("جهت بازگشت به فهرست کلید 1 را وارد نمایید:")
+            if int(if_return) == 1:
+                state == 3
+        
+        elif state_3_input == 3:
+            remove_task()
+            if_return = input("جهت بازگشت به فهرست کلید 1 را وارد نمایید:")
+            if int(if_return) == 1:
+                state == 3
+
+        elif state_3_input == 4:
+            state = 2
+            
 
 
      
