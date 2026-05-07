@@ -6,21 +6,20 @@ import pandas as pd
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 menu_1 = f"""**********
-به برنامه مدریت لیست کارها خوش آمدید؛لطفا عملیات مورد نظر خود را انتخاب کنید:
-    
-    (با فشردن شماره مربوط به هر گزینه میتوانید آن گزینه را انتخاب کنید)
-   
-    1. ایجاد یک لیست مدریت جدید
-    2. افزودن لیست موجود
+Welcome to the to do list - task management.
+For choosing any command, please enter the command number:
+
+1. create a new list
+2. select an exiting list
 **********"""
 
 menu_2 = f"""**********
-عملیات خود را انتخاب کنید:
+Please choose your command:
 
-    1. ایجاد یک کار جدید
-    2. مشاهده لیست کارها
-    3. حذف کار جدید
-    4. بازگشت به منوی قبل
+1. create a task
+2. show task list
+3. remove / complete a task
+4. return to the first menu
 **********"""
 
 def load_csv(file_name):
@@ -31,8 +30,8 @@ def create_csv(file_name):
     df = pd.DataFrame(columns=['کار', 'جزئیات', 'اولویت'])
     df.to_csv(file_name, index=False, encoding='utf-8-sig')
     new_tdl = ToDoList(file_name)
-    new_tdl.pd.load_csv()
-    print("فایل با موفقیت ایجاد شد")
+    new_tdl.load_csv()
+    print(f"The file {file_name} created succesfully")
 
 def make_a_task():
     print("برای ایجاد کار جدید اطلاعات مورد نیاز را وارد کنید:")
@@ -58,18 +57,16 @@ if __name__ == '__main__' :
 while start:
     if state == 1:
         print(menu_1)
-        state_1_input = input(int())
+        state_1_input = input()
         state = 2
 
     if state == 2:
-        if state_1_input == 1:
-            file_name = input("نام فایل را وارد کنید(مثلا my_todolist):")
-            print(file_name)
+        if int(state_1_input) == 1:
+            file_name = input("Please enter the file name(ex: my_list):")
             if not file_name.endswith('.csv'):
                 file_name = file_name + ".csv"
-                print(file_name)
-                create_csv(file_name)
-                state = 3
+            create_csv(file_name)
+            state = 3
 
         elif state_1_input == 2: 
             file_name = input("مسیر فایل را وارد کنید:(مثلا c:/User/Desktop/my_todolist.csv)")
@@ -79,7 +76,7 @@ while start:
                 state = 3
         
         else:
-            print("دریافت نشد، مجدد امتحان کنید")
+            print("error, try again")
             file_name = input("نام فایل را وارد کنید(مثلا my_todolist):")
 
     if state == 3:
