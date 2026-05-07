@@ -20,7 +20,7 @@ menu_2 = f"""**********
     1. ایجاد یک کار جدید
     2. مشاهده لیست کارها
     3. حذف کار جدید
-    4. بازگشت
+    4. بازگشت به منوی قبل
 **********"""
 
 def load_csv(file_name):
@@ -32,6 +32,7 @@ def create_csv(file_name):
     df.to_csv(file_name, index=False, encoding='utf-8-sig')
     new_tdl = ToDoList(file_name)
     new_tdl.pd.load_csv()
+    print("فایل با موفقیت ایجاد شد")
 
 def make_a_task():
     print("برای ایجاد کار جدید اطلاعات مورد نیاز را وارد کنید:")
@@ -57,20 +58,21 @@ if __name__ == '__main__' :
 while start:
     if state == 1:
         print(menu_1)
+        state_1_input = input(int())
         state = 2
 
     if state == 2:
-        state_2_input = input(int())
-
-        if state_2_input == 1:
+        if state_1_input == 1:
             file_name = input("نام فایل را وارد کنید(مثلا my_todolist):")
+            print(file_name)
             if not file_name.endswith('.csv'):
                 file_name = file_name + ".csv"
+                print(file_name)
                 create_csv(file_name)
                 state = 3
 
-        elif state_2_input == 2: 
-            file_name = input("مسیر فایل را وارد کنید:(مثلا c:\User\Desktop\my_todolist.csv)")
+        elif state_1_input == 2: 
+            file_name = input("مسیر فایل را وارد کنید:(مثلا c:/User/Desktop/my_todolist.csv)")
             if not file_name.endswith('.csv'):
                 file_name = file_name + ".csv"
                 load_csv(file_name)
@@ -102,7 +104,7 @@ while start:
 
         elif state_3_input == 4:
             state = 2
-            
+       ###     
 
 
      
