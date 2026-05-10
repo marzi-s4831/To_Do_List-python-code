@@ -74,21 +74,21 @@ while start:
 
     if state == 2:
         if int(state_1_input) == 1:
-            file_name = input("Please enter the file name(ex: my_list):")
+            file_name = input("Please enter the file name(ex: my_list): ")
             if not file_name.endswith('.csv'):
                 file_name = file_name + ".csv"
             create_csv(file_name)
             state = 3
 
         elif int(state_1_input) == 2: 
-            file_name = input("Please enter the file path(ex: c:/User/Desktop/my_todolist.csv)")
+            file_name = input("Please enter the file path(ex: c:/User/Desktop/my_todolist.csv): ")
             if not file_name.endswith('.csv'):
                 file_name = file_name + ".csv"
             state = load_csv(file_name)
                 
         else:
             print("ERROR, try again")
-            file_name = input("Please enter the file name(ex: my_list):")
+            file_name = input("Please enter the file name(ex: my_list): ")
 
     if state == 3:
         print(menu_2)
