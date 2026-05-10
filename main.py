@@ -22,31 +22,32 @@ Please choose your command:
 **********"""
 
 def load_csv(file_name):
-        try:
-            new_tdl = ToDoList(file_name)
-            new_tdl.load_csv()
-            
-        except:
-            print("ERROR! please try again")
-            return 2
-        else:
-            print("your file added succesfully")
-            return 3
+    global tdl_object
+    tdl_object = ToDoList(file_name)
+    try:
+        tdl_object.load_csv()  
+    except:
+        print("ERROR! please try again")
+        return 2
+    else:
+        print("your file added succesfully")
+        return 3
             
     
 def create_csv(file_name):
+    global tdl_object
+    tdl_object = ToDoList(file_name)
     df = pd.DataFrame(columns=['کار', 'جزئیات', 'اولویت'])
     df.to_csv(file_name, index=False, encoding='utf-8-sig')
-    new_tdl = ToDoList(file_name)
-    new_tdl.load_csv()
+    tdl_object.load_csv()
     print(f"The file {file_name} created succesfully")
 
 def make_a_task():
-    print("برای ایجاد کار جدید اطلاعات مورد نیاز را وارد کنید:")
-    job = input("عنوان کار را وارد کنید(مثلا خرید از فروشگاه):")
-    detail = input("توضیحات خود را برای کار وارد کنید")
-    priority = input("اولویت کار را وارد کنید(بالا)(H)، متوسط(M)، یا پایین(L):")
-    new_job = ToDoList.add_task(job, detail, priority)
+    print("for creating a task, please enter the informations:")
+    job = input("Enter the task name(ex : shopping): ")
+    detail = input("enter the details of your job: ")
+    priority = input("enter the priority(high(H), medium(M), low(L)): ")
+    tdl_object.add_task(job, detail, priority)
     print(f"کار{job}، با جزئیات{detail}، و با اولویت {priority} به لیست کار شما اضافه شد")
 
 def show_list():
@@ -82,7 +83,6 @@ while start:
                 file_name = file_name + ".csv"
                 state = load_csv(file_name)
                 
-        
         else:
             print("error, try again")
             file_name = input("نام فایل را وارد کنید(مثلا my_todolist):")
