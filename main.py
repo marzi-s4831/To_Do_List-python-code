@@ -1,11 +1,10 @@
-import sys
-import io
+#import sys
+#import io
 from to_do_list import ToDoList
 import pandas as pd
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-
-menu_1 = f"""**********
+#sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+menu_1 = """**********
 Welcome to the to do list - task management.
 For choosing any command, please enter the command number:
 
@@ -13,7 +12,7 @@ For choosing any command, please enter the command number:
 2. select an exiting list
 **********"""
 
-menu_2 = f"""**********
+menu_2 = """**********
 Please choose your command:
 
 1. create a task
@@ -23,8 +22,17 @@ Please choose your command:
 **********"""
 
 def load_csv(file_name):
-        new_tdl = ToDoList(file_name)
-        new_tdl.pd.load_csv()
+        try:
+            new_tdl = ToDoList(file_name)
+            new_tdl.load_csv()
+            
+        except:
+            print("ERROR! please try again")
+            return 2
+        else:
+            print("your file added succesfully")
+            return 3
+            
     
 def create_csv(file_name):
     df = pd.DataFrame(columns=['کار', 'جزئیات', 'اولویت'])
@@ -51,8 +59,8 @@ def remove_task():
     print("کاراز لیست حذف شد.")
 
 if __name__ == '__main__' :
-     start = True
-     state = 1
+    start = True
+    state = 1
 
 while start:
     if state == 1:
@@ -68,12 +76,12 @@ while start:
             create_csv(file_name)
             state = 3
 
-        elif state_1_input == 2: 
-            file_name = input("مسیر فایل را وارد کنید:(مثلا c:/User/Desktop/my_todolist.csv)")
+        elif int(state_1_input) == 2: 
+            file_name = input("please enter the file path(ex: c:/User/Desktop/my_todolist.csv)")
             if not file_name.endswith('.csv'):
                 file_name = file_name + ".csv"
-                load_csv(file_name)
-                state = 3
+                state = load_csv(file_name)
+                
         
         else:
             print("error, try again")
@@ -81,27 +89,29 @@ while start:
 
     if state == 3:
         print(menu_2)
-        state_3_input = input(int())
+        state_3_input = input()
 
-        if state_3_input == 1:
+        if int(state_3_input) == 1:
             make_a_task()
             state = 3
         
-        elif state_3_input == 2:
+        elif int(state_3_input) == 2:
             show_list()
             if_return = input("جهت بازگشت به فهرست کلید 1 را وارد نمایید:")
             if int(if_return) == 1:
                 state == 3
         
-        elif state_3_input == 3:
+        elif int(state_3_input) == 3:
             remove_task()
             if_return = input("جهت بازگشت به فهرست کلید 1 را وارد نمایید:")
             if int(if_return) == 1:
                 state == 3
 
-        elif state_3_input == 4:
+        elif int(state_3_input) == 4:
             state = 2
-       ###     
+
+        else:
+            print("An error accured, please try again")     
 
 
      
