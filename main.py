@@ -54,7 +54,7 @@ def make_a_task():
     print(f"the task:{job}\nwith details:{detail}\nand with {priority} priority added to your tasks")
 
 def show_list():
-    return tdl_object.show_task()
+    tdl_object.show_task()
 
 def remove_task():
     tdl_object.show_task()
