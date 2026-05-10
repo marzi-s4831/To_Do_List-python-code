@@ -88,7 +88,7 @@ while start:
                 
         else:
             print("ERROR, try again")
-            file_name = input("Please enter the file name(ex: my_list): ")
+            state = 1
 
     if state == 3:
         print(menu_2)

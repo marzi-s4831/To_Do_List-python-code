@@ -34,10 +34,10 @@ class ToDoList():
         if not self.tasks:
             print("\nYour list is empty\n")
         else:
-            print("THE LIST: ")
+            print("YOUR LIST: ")
             print("**********")
             for i, task in enumerate(self.tasks):
-                print(f"{i} , {task['task']} - {task['detail']} - {task['priority']}")
+                print(f"{i} : {task['task']} - {task['detail']} - {task['priority']}")
             print("**********")
 
     def add_task(self, job, detail, priority):
