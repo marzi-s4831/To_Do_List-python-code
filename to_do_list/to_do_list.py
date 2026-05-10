@@ -8,9 +8,9 @@ class Task():
 
     def to_dict(self):
         return {
-            "کار" : self.job,
-            "جزئیات" : self.detail,
-            "اولویت" : self.priority
+            "task" : self.job,
+            "detail" : self.detail,
+            "priority" : self.priority
         }
 
 class ToDoList():
@@ -27,13 +27,18 @@ class ToDoList():
         df = pd.read_csv(self.file_name, encoding='utf-8-sig')
         self.tasks = []
         for index, row in df.iterrows():
-            task_object = Task(row["کار"], row["جزئیات"], row["اولویت"])
+            task_object = Task(row["task"], row["detail"], row["priority"])
             self.tasks.append(task_object.to_dict())
 
     def show_task(self):
-        print("فهرست کارها : ")
-        for i, task in enumerate(self.tasks):
-            print(f"{i} , {task['کار']} - {task['جزئیات']} - {task['اولویت']}")
+        if not self.tasks:
+            print("\nYour list is empty\n")
+        else:
+            print("THE LIST: ")
+            print("**********")
+            for i, task in enumerate(self.tasks):
+                print(f"{i} , {task['task']} - {task['detail']} - {task['priority']}")
+            print("**********")
 
     def add_task(self, job, detail, priority):
         task_object = Task(job, detail, priority)
